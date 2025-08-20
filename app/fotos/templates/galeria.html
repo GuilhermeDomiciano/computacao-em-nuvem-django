@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-g">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Imagens</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; background-color: #f4f4f4; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2 { text-align: center; }
+        .upload-form { margin-bottom: 2em; padding: 1em; border: 1px dashed #ccc; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .photo { border: 1px solid #ddd; border-radius: 4px; padding: 5px; text-align: center; }
+        .photo img { max-width: 100%; height: auto; border-radius: 4px; }
+        .photo p { margin: 0.5em 0 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Minha Galeria de Imagens Docker</h1>
+
+        <div class="upload-form">
+            <h2>Enviar Nova Foto</h2>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <p>Título: <input type="text" name="titulo" required></p>
+                <p>Arquivo: <input type="file" name="imagem" accept="image/*" required></p>
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+        <hr>
+
+        <div class="gallery">
+            {% for foto in fotos %}
+                <div class="photo">
+                    <img src="{{ foto.imagem.url }}" alt="{{ foto.titulo }}">
+                    <p>{{ foto.titulo }}</p>
+                </div>
+            {% empty %}
+                <p>Nenhuma foto na galeria ainda.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

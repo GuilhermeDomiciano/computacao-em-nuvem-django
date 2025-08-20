@@ -1,0 +1,38 @@
+services:
+  # Serviço do Banco de Dados PostgreSQL
+  db:
+    image: postgres:13
+    # (Aula #04) Conceito de Volume: persiste os dados do banco
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_DB=meubanco
+      - POSTGRES_USER=usuario
+      - POSTGRES_PASSWORD=senha
+
+  # Serviço da Aplicação Django
+  web:
+    build: .
+    volumes:
+      - media_files:/app/media_files
+      - ./app:/app
+    expose:
+      - 8000
+    depends_on:
+      - db  # Garante que o container do banco de dados inicie antes da aplicação
+
+  # Serviço do Nginx (Proxy Reverso)
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx:/etc/nginx/conf.d # 
+      - media_files:/app/media_files
+    depends_on:
+      - web
+
+# (Aula #04) Definição dos volumes nomeados
+volumes:
+  postgres_data:
+  media_files:
